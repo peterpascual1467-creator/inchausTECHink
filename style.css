@@ -1,0 +1,4 @@
+:root { color-scheme: dark; --mint: #72edbd; --bg: #101412; }
+body { margin: 0; background: var(--bg); color: #f3f6f3; font-family: "Segoe UI", Arial, sans-serif; }
+main { min-width: 280px; max-width: 720px; margin: 12vh auto; padding: 24px; }
+h1 { color: var(--mint); }
