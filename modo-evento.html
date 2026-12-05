@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101412">
+  <meta name="description" content="Piensa tu plan para el evento sin presión.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; manifest-src 'self'">
+  <title>Modo Evento — inchausTECHink</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="img/app-icon-192.png">
+  <link rel="apple-touch-icon" href="img/app-icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="evento.css">
+</head>
+<body class="event-page">
+  <header class="event-header">
+    <a class="brand" href="index.html" aria-label="Volver a inchausTECHink">
+      <img class="brand-logo" src="img/logo.png" alt="">
+      <span class="brand-name">inchaus<span>TECHink</span></span>
+    </a>
+    <a class="back-link" href="index.html">← Volver al inicio</a>
+  </header>
+
+  <main class="event-main">
+    <section class="event-intro">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> SAVE. COMPETE. GROW.</div>
+        <h1>Decide con calma.<br><span>El plan lo eliges tú.</span></h1>
+        <p>Un espacio breve para mirar el costo real de este fin de semana y elegir sin presión.</p>
+      </div>
+      <div class="privacy-chip"><span class="privacy-dot"></span> Solo en este dispositivo</div>
+    </section>
+
+    <nav class="step-nav" aria-label="Pasos del Modo Evento">
+      <a href="#ficha"><span>01</span> La ficha</a>
+      <a href="#impacto"><span>02</span> El impacto</a>
+      <a href="#decision"><span>03</span> Tu decisión</a>
+    </nav>
+
+    <section class="event-step" id="ficha">
+      <div class="step-heading">
+        <span class="step-number">01</span>
+        <div><div class="card-label">PONLE NÚMEROS, SIN JUICIOS</div><h2>La ficha del evento</h2></div>
+      </div>
+      <p class="step-copy">Anota una estimación. No necesitas datos bancarios ni compartirla con nadie.</p>
+      <form class="event-form" id="event-form">
+        <label class="field event-name-field">¿Qué evento tienes en mente?
+          <input id="event-name" type="text" maxlength="60" placeholder="Ej. Concierto del sábado">
+        </label>
+        <label class="field">Entrada
+          <span class="money-field"><span>$</span><input id="event-entry" type="number" min="0" step="0.01" value="0" inputmode="decimal"></span>
+        </label>
+        <label class="field">Transporte
+          <span class="money-field"><span>$</span><input id="event-transport" type="number" min="0" step="0.01" value="0" inputmode="decimal"></span>
+        </label>
+        <label class="field">Comida
+          <span class="money-field"><span>$</span><input id="event-food" type="number" min="0" step="0.01" value="0" inputmode="decimal"></span>
+        </label>
+        <label class="field">Ropa
+          <span class="money-field"><span>$</span><input id="event-clothes" type="number" min="0" step="0.01" value="0" inputmode="decimal"></span>
+        </label>
+        <label class="field">Otros extras
+          <span class="money-field"><span>$</span><input id="event-other" type="number" min="0" step="0.01" value="0" inputmode="decimal"></span>
+        </label>
+        <div class="event-total">
+          <span>Estimado total</span><strong id="event-total">$0.00</strong>
+        </div>
+        <div class="planning-fields">
+          <div class="planning-intro"><strong>Tu contexto</strong><span>Se queda privado en este dispositivo.</span></div>
+          <label class="field">Meta de ahorro
+            <span class="money-field"><span>$</span><input id="savings-goal" type="number" min="0" step="0.01" value="1000" inputmode="decimal"></span>
+          </label>
+          <label class="field">Ahorro que planeas por semana
+            <span class="money-field"><span>$</span><input id="weekly-saving" type="number" min="0" step="0.01" value="50" inputmode="decimal"></span>
+          </label>
+          <label class="field">Dinero disponible este mes
+            <span class="money-field"><span>$</span><input id="month-remaining" type="number" step="0.01" value="300" inputmode="decimal"></span>
+          </label>
+        </div>
+        <div class="form-actions">
+          <span class="save-status" id="save-status" role="status" aria-live="polite">Los cambios se guardan automáticamente.</span>
+          <a class="button button-primary" href="#impacto">Ver el impacto <span>↓</span></a>
+        </div>
+      </form>
+    </section>
+
+    <section class="event-step impact-step" id="impacto">
+      <div class="step-heading">
+        <span class="step-number">02</span>
+        <div><div class="card-label">INFORMACIÓN PARA DECIDIR</div><h2>El espejo de impacto</h2></div>
+      </div>
+      <p class="step-copy">Una estimación clara ayuda a elegir. No es una calificación ni una recomendación automática.</p>
+      <div class="impact-grid" aria-live="polite">
+        <article class="impact-card impact-total"><span>Costo total real</span><strong id="impact-total">$0.00</strong><small>Entrada y extras estimados</small></article>
+        <article class="impact-card"><span>De tu meta de ahorro</span><strong id="impact-percent">0%</strong><small>La proporción que representa</small></article>
+        <article class="impact-card"><span>Posible retraso</span><strong id="impact-weeks">—</strong><small>Semanas de tu ritmo planeado</small></article>
+        <article class="impact-card"><span>Resto del mes</span><strong id="impact-remaining">$300.00</strong><small id="remaining-caption">Después de este gasto estimado</small></article>
+      </div>
+      <div class="reflection-question"><span>✳</span><p><strong>¿Lo quiero yo, o quiero no quedarme fuera?</strong><small>No hay una respuesta correcta. Date un momento para escucharte.</small></p></div>
+    </section>
+
+    <section class="event-step decision-step" id="decision">
+      <div class="step-heading">
+        <span class="step-number">03</span>
+        <div><div class="card-label">TU DECISIÓN, SIN PRESIÓN</div><h2>Hay más de un buen camino</h2></div>
+      </div>
+      <p class="step-copy">Elige una opción para ver el siguiente paso. No se guarda ningún compromiso hasta que lo confirmes.</p>
+      <div class="decision-options">
+        <button class="decision-option" type="button" data-choice="cap">
+          <span class="option-mark">01</span><strong>Voy con tope</strong>
+          <span>Elige cuánto es lo máximo que gastarías.</span><i>Definir un límite →</i>
+        </button>
+        <button class="decision-option" type="button" data-choice="plan">
+          <span class="option-mark">02</span><strong>Plan B barato</strong>
+          <span>Conserva el plan juntos, con un costo menor.</span><i>Ver alternativas →</i>
+        </button>
+        <button class="decision-option" type="button" data-choice="no">
+          <span class="option-mark">03</span><strong>Esta vez no voy</strong>
+          <span>Puedes decirlo a tu manera y sin explicaciones.</span><i>Preparar un mensaje →</i>
+        </button>
+      </div>
+
+      <div class="choice-detail" id="choice-detail" hidden>
+        <div class="choice-cap" data-detail="cap" hidden>
+          <label class="field" for="spending-cap">Mi tope para este plan
+            <span class="money-field"><span>$</span><input id="spending-cap" type="number" min="0" step="0.01" inputmode="decimal"></span>
+          </label>
+          <p>Un límite que tú eliges; puedes cambiar de opinión.</p>
+        </div>
+        <div class="choice-plan" data-detail="plan" hidden>
+          <p class="detail-title">Ideas para pasarla bien por menos:</p>
+          <ul><li>Armar una noche de juegos o películas en casa.</li><li>Buscar un evento gratuito al aire libre.</li><li>Quedar para merendar y volver temprano.</li></ul>
+          <label class="field" for="plan-choice">La idea que prefiero
+            <select id="plan-choice"><option value="Noche de juegos o películas en casa">Noche de juegos o películas en casa</option><option value="Evento gratuito al aire libre">Evento gratuito al aire libre</option><option value="Merienda y vuelta temprano">Merienda y vuelta temprano</option></select>
+          </label>
+        </div>
+        <div class="choice-no" data-detail="no" hidden>
+          <p class="detail-title">Un mensaje que puedes copiar:</p>
+          <blockquote id="decline-message">Esta vez me toca guardar, la próxima voy.</blockquote>
+          <button class="text-button" id="copy-message" type="button">Copiar mensaje <span>↗</span></button>
+        </div>
+        <div class="pause-panel">
+          <div class="pause-icon">◷</div>
+          <div>
+            <strong>Antes de confirmar, haz una pausa</strong>
+            <p>Espera 30 minutos o completa una micro-lección de 60 segundos sobre FOMO.</p>
+            <div class="pause-actions">
+              <button class="button button-outline" id="start-pause" type="button">Empezar 30 min</button>
+              <button class="button button-outline" id="start-lesson" type="button">Micro-lección · 60 s</button>
+            </div>
+            <div class="pause-status" id="pause-status" role="status" aria-live="polite">Elige una pausa para habilitar la confirmación.</div>
+          </div>
+        </div>
+        <div class="fomo-lesson" id="fomo-lesson" hidden>
+          <div class="card-label">MICRO-LECCIÓN · FOMO</div>
+          <p>El miedo a quedarte fuera puede hacer que todo parezca urgente. Tus amistades pueden importarte y, al mismo tiempo, puedes elegir un plan que cuide tus prioridades. <strong>Una invitación no es una obligación.</strong></p>
+          <div class="lesson-timer"><span id="lesson-countdown">60</span> s para leerlo con calma</div>
+        </div>
+        <div class="confirm-row">
+          <span id="decision-status" role="status" aria-live="polite">Tu decisión se mantiene en pausa hasta que estés listo.</span>
+          <button class="button button-primary" id="confirm-decision" type="button" disabled>Confirmar mi decisión</button>
+        </div>
+      </div>
+      <div class="done-message" id="done-message" hidden role="status" aria-live="polite"></div>
+    </section>
+
+    <aside class="offline-note">
+      <span>⌑</span><div><strong>Hecho para funcionar sin conexión</strong><p>Abre esta página una vez mientras tengas conexión para instalar los archivos locales. Después, se puede usar sin internet.</p></div>
+    </aside>
+    <footer class="event-footer">
+      <a href="index.html">← Volver al panel</a>
+      <span>inchausTECHink · SAVE. COMPETE. GROW.</span>
+      <p>Prototipo local. Sin cuentas, sin analítica y sin servicios externos.</p>
+    </footer>
+  </main>
+  <script src="evento.js"></script>
+  <script src="pwa-register.js"></script>
+</body>
+</html>

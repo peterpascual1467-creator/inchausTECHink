@@ -3,14 +3,509 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>inchausTECHink</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#101412">
+  <meta name="description" content="Ahorra con intención, compite con amigos y crece a tu ritmo.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; manifest-src 'self'">
+  <title>inchausTECHink — SAVE. COMPETE. GROW.</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="img/app-icon-192.png">
+  <link rel="apple-touch-icon" href="img/app-icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>inchausTECHink</h1>
-    <p>Proyecto listo.</p>
-  </main>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#inicio" aria-label="inchausTECHink, inicio">
+        <img class="brand-logo" src="img/logo.png" alt="">
+        <span class="brand-name">inchaus<span>TECHink</span></span>
+      </a>
+      <div class="sidebar-label">TU ESPACIO</div>
+      <nav class="side-nav" aria-label="Navegación principal">
+        <a class="nav-link active" href="#inicio"><span class="nav-icon">⌂</span>Inicio</a>
+        <a class="nav-link" href="#ahorro"><span class="nav-icon">↗</span>Mi ahorro</a>
+        <a class="nav-link" href="#competiciones"><span class="nav-icon">♧</span>Competiciones</a>
+        <a class="nav-link" href="#retos"><span class="nav-icon">◈</span>Retos</a>
+        <a class="nav-link" href="#aprende"><span class="nav-icon">▤</span>Aprende</a>
+        <a class="nav-link" href="modo-evento.html"><span class="nav-icon">◷</span>Modo Evento</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-card">
+          <span class="tiny-spark">✳</span>
+          <p>Un paso pequeño<br>también cuenta.</p>
+          <span class="sidebar-card-note">A tu ritmo, siempre.</span>
+        </div>
+        <a class="nav-link profile-link" href="#perfil"><span class="avatar avatar-small">M</span>Mi perfil <span class="nav-arrow">↗</span></a>
+        <div class="privacy-note"><span class="privacy-dot"></span> Tus datos, bajo tu control</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><img class="brand-logo" src="img/logo.png" alt=""> inchaus<span>TECHink</span></div>
+        <p class="topbar-date" id="today-label"></p>
+        <div class="topbar-actions">
+          <button class="icon-button" id="notification-button" aria-label="Preferencias de notificaciones" title="Notificaciones">♧<span class="notification-dot"></span></button>
+          <button class="user-chip" data-scroll="perfil"><span class="avatar">M</span><span class="user-name">María</span><span class="chevron">⌄</span></button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="welcome-row" id="inicio">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> TU PROGRESO, A TU MANERA</div>
+            <h1>Hola, María <span class="wave">✳</span></h1>
+            <p class="welcome-copy">Lo importante no es cuánto, sino <strong>el hábito que estás construyendo.</strong></p>
+          </div>
+          <div class="welcome-actions"><a class="button button-outline" href="modo-evento.html">Modo Evento <span>↗</span></a><button class="button button-primary" data-scroll="ahorro-form"><span>＋</span> Registrar ahorro</button></div>
+        </section>
+
+        <section class="hero-grid" aria-label="Resumen de progreso">
+          <article class="card balance-card">
+            <div class="card-topline"><span class="card-label">MI AHORRO REGISTRADO</span><span class="live-pill"><span></span> TUYO Y PRIVADO</span></div>
+            <div class="balance-amount" id="total-savings">$0<span class="balance-cents">.00</span></div>
+            <p class="balance-caption">Cada decisión consciente te acerca a tu meta.</p>
+            <div class="goal-progress-wrap">
+              <div class="goal-label"><span>Meta personal</span><strong id="goal-progress-label">0% <span>completado</span></strong></div>
+              <div class="progress-track"><div class="progress-fill" id="goal-progress-bar"></div></div>
+              <div class="goal-foot"><span>Meta: <strong id="goal-amount-label">$1,000</strong></span><button class="text-button" id="edit-goal">Editar meta ↗</button></div>
+            </div>
+            <div class="balance-decoration">↗</div>
+          </article>
+          <article class="card streak-card">
+            <div class="streak-top"><span class="streak-icon">✳</span><span class="card-label">TU RACHA</span><span class="more-button">···</span></div>
+            <div class="streak-number"><span id="streak-count">0</span><small id="streak-unit">días</small></div>
+            <p>La constancia también<br>es una victoria.</p>
+            <div class="week-dots" aria-label="Días de actividad de esta semana">
+              <div class="week-day"><span>L</span><i></i></div><div class="week-day"><span>M</span><i></i></div><div class="week-day"><span>M</span><i></i></div><div class="week-day"><span>J</span><i></i></div><div class="week-day"><span>V</span><i></i></div><div class="week-day"><span>S</span><i></i></div><div class="week-day"><span>D</span><i></i></div>
+            </div>
+            <div class="streak-glow"></div>
+          </article>
+          <article class="card mindful-card">
+            <div class="mindful-orbit"><span>♡</span><i></i></div>
+            <div class="card-label">UN RECORDATORIO</div>
+            <p>Una compra que<br><strong>espera 24 horas</strong><br>también es una decisión.</p>
+            <button class="text-button" data-scroll="pausa">Tomar una pausa <span>↗</span></button>
+          </article>
+        </section>
+
+        <section class="overview-grid" aria-label="Actividad y competencia">
+          <article class="card activity-card" id="ahorro">
+            <div class="section-heading">
+              <div><div class="card-label">PASO A PASO</div><h2>Tu actividad</h2></div>
+              <span class="select-button" aria-label="Período del gráfico">Últimos 7 días</span>
+            </div>
+            <div class="activity-summary"><div><strong id="monthly-saved">$0</strong><span>Ahorrado este mes</span></div><div class="summary-divider"></div><div><strong id="monthly-spent">$0</strong><span>Gasto hormiga anotado</span></div></div>
+            <div class="chart-area" aria-label="Gráfico de actividad de ahorro de la semana">
+              <div class="chart-y-labels"><span id="chart-scale-top"></span><span id="chart-scale-high"></span><span id="chart-scale-low"></span><span id="chart-scale-zero"></span></div>
+              <div class="chart-bars" id="chart-bars">
+                <div class="chart-gridline"></div><div class="chart-gridline"></div><div class="chart-gridline"></div>
+                <div class="bar-column"><div class="bar bar-muted" style="height:25%"></div><span>Lun</span></div>
+                <div class="bar-column"><div class="bar bar-muted" style="height:39%"></div><span>Mar</span></div>
+                <div class="bar-column"><div class="bar bar-muted" style="height:31%"></div><span>Mié</span></div>
+                <div class="bar-column"><div class="bar bar-muted" style="height:58%"></div><span>Jue</span></div>
+                <div class="bar-column"><div class="bar bar-muted" style="height:44%"></div><span>Vie</span></div>
+                <div class="bar-column"><div class="bar bar-muted" style="height:69%"></div><span>Sáb</span></div>
+                <div class="bar-column"><div class="bar bar-today" style="height:47%"></div><span>Dom</span></div>
+              </div>
+            </div>
+            <div class="activity-foot"><span><i class="legend-dot"></i> Tu ahorro</span><button class="text-button" data-scroll="ahorro-form">Ver registros ↗</button></div>
+          </article>
+
+          <article class="card competition-card" id="competiciones">
+            <div class="section-heading">
+              <div><div class="card-label">JUNTOS, NO EN CONTRA</div><h2>Reto entre amigos</h2></div>
+              <span class="private-tag">PRIVADO <span>♧</span></span>
+            </div>
+            <div class="competition-meta"><span class="competition-symbol">♧</span><div><strong>Un mes con intención</strong><span>Termina en 12 días · 4 participantes</span></div><button class="kebab-button" aria-label="Opciones de competencia">···</button></div>
+            <div class="competition-rule"><span class="rule-icon">↗</span> Ranking por <strong>% de tu propia meta</strong><span class="info-dot" title="Solo se comparte tu porcentaje de progreso">i</span></div>
+            <div class="leaderboard" id="leaderboard">
+              <div class="leader-row"><span class="rank rank-first">1</span><span class="avatar friend-avatar avatar-peach">L</span><span class="leader-name">Lucía <small>Un día a la vez</small></span><span class="leader-progress"><span class="mini-track"><i style="width:72%"></i></span><strong>72%</strong></span></div>
+              <div class="leader-row own-row"><span class="rank">2</span><span class="avatar friend-avatar avatar-mint">M</span><span class="leader-name">Tú <small>Tu progreso es privado</small></span><span class="leader-progress"><span class="mini-track"><i id="own-rank-progress" style="width:0%"></i></span><strong id="own-rank-label">0%</strong></span></div>
+              <div class="leader-row"><span class="rank">3</span><span class="avatar friend-avatar avatar-lilac">S</span><span class="leader-name">Sofía <small>Pequeños pasos</small></span><span class="leader-progress"><span class="mini-track"><i style="width:48%"></i></span><strong>48%</strong></span></div>
+              <div class="leader-row"><span class="rank">4</span><span class="avatar friend-avatar avatar-blue">D</span><span class="leader-name">Diego <small>Sin prisa</small></span><span class="leader-progress"><span class="mini-track"><i style="width:32%"></i></span><strong>32%</strong></span></div>
+            </div>
+            <button class="text-button competition-link" id="invite-friend">Invitar a un amigo <span>＋</span></button>
+          </article>
+        </section>
+
+        <section class="lower-grid">
+          <article class="card quick-add-card" id="ahorro-form">
+            <div class="section-heading">
+              <div><div class="card-label">TU DINERO, TUS REGLAS</div><h2>Registrar un ahorro</h2></div>
+              <span class="form-lock">⌑ Solo tú lo ves</span>
+            </div>
+            <p class="card-description">Registro manual, sin conectar cuentas bancarias.</p>
+            <form id="saving-form" class="entry-form">
+              <label class="sr-only" for="saving-amount">Cantidad ahorrada</label>
+              <div class="input-with-prefix"><span>$</span><input id="saving-amount" type="number" min="0.01" step="0.01" placeholder="¿Cuánto apartaste?" required></div>
+              <label class="sr-only" for="saving-category">Categoría</label>
+              <select id="saving-category"><option value="Meta personal">Meta personal</option><option value="Comida">Comida</option><option value="Transporte">Transporte</option><option value="Entretenimiento">Entretenimiento</option><option value="Otro">Otro</option></select>
+              <button class="button button-primary form-submit" type="submit">Guardar <span>↗</span></button>
+            </form>
+            <div class="entry-feedback" id="saving-feedback" role="status" aria-live="polite"></div>
+          </article>
+          <article class="card small-tip-card" id="pausa">
+            <span class="tip-icon">◷</span>
+            <div><div class="card-label">COMPRA CON CALMA</div><h3>¿Lo quieres o lo necesitas?</h3><p>Una pausa puede ayudarte a decidir sin presión.</p></div>
+            <button class="button button-quiet" id="pause-button">Iniciar pausa de 24 h <span>↗</span></button>
+            <div class="pause-result" id="pause-result" role="status" aria-live="polite"></div>
+          </article>
+        </section>
+
+        <section class="content-section" id="retos">
+          <div class="section-intro"><div><div class="card-label">PEQUEÑOS HÁBITOS, GRANDES CAMBIOS</div><h2>Retos para tu día a día</h2><p>Elige lo que te haga sentido. Sin presión y sin dinero en juego.</p></div><button class="button button-outline" id="new-challenge">＋ Crear un reto</button></div>
+          <div class="challenge-grid">
+            <article class="card challenge-card challenge-featured"><div class="challenge-top"><span class="challenge-icon icon-mint">◉</span><span class="challenge-status status-active">EN CURSO</span></div><div class="card-label">RETO PERSONAL · 7 DÍAS</div><h3>Un día sin gasto hormiga</h3><p>Observa tus pequeños gastos y elige cuándo decir “hoy no”.</p><div class="challenge-progress"><div class="progress-track"><div class="progress-fill" id="challenge-progress-one" style="width:0%"></div></div><span id="challenge-count-one">0 de 7 días</span></div><button class="challenge-action" data-challenge="one">Marcar hoy como logrado <span>↗</span></button></article>
+            <article class="card challenge-card"><div class="challenge-top"><span class="challenge-icon icon-peach">⌂</span><span class="challenge-status status-group">EN GRUPO</span></div><div class="card-label">RETO CON AMIGOS · 14 DÍAS</div><h3>Un plan que hacemos juntos</h3><p>Ahorrar para algo compartido, cada quien a su propio ritmo.</p><div class="challenge-progress"><div class="progress-track"><div class="progress-fill progress-peach" style="width:61%"></div></div><span>8 de 14 días</span></div><button class="challenge-action" id="group-challenge">Ver reto del grupo <span>↗</span></button></article>
+            <article class="card challenge-card challenge-empty"><div class="challenge-top"><span class="challenge-icon icon-lilac">✳</span><span class="challenge-status status-open">A TU RITMO</span></div><div class="card-label">TU SIGUIENTE PASO</div><h3>Espacio para un nuevo hábito</h3><p>Elige algo pequeño, posible y que te importe de verdad.</p><button class="challenge-action" id="make-challenge">＋ Proponer un reto</button></article>
+          </div>
+        </section>
+
+        <section class="content-section learning-section" id="aprende">
+          <div class="section-intro"><div><div class="card-label">IDEAS ÚTILES, SIN CLASES ETERNAS</div><h2>Aprende a tu manera</h2><p>Micro-lecciones para entender mejor las decisiones cotidianas.</p></div><span class="learn-duration">3 LECCIONES · 2 MIN C/U</span></div>
+          <div class="lesson-list">
+            <details class="lesson-item"><summary><span class="lesson-number">01</span><span class="lesson-title">Necesidad o deseo: hazte una pausa</span><span class="lesson-time">2 min</span><span class="lesson-chevron">＋</span></summary><div class="lesson-body"><p>Las necesidades sostienen tu bienestar; los deseos pueden hacer tu vida más agradable. Antes de comprar, pregúntate: <strong>¿lo necesito ahora?, ¿cabe en mi plan?, ¿lo seguiré queriendo mañana?</strong> No hay una respuesta correcta para todos: la pausa es para que decidas tú.</p></div></details>
+            <details class="lesson-item"><summary><span class="lesson-number">02</span><span class="lesson-title">Los gastos pequeños también cuentan</span><span class="lesson-time">2 min</span><span class="lesson-chevron">＋</span></summary><div class="lesson-body"><p>Un gasto ocasional no define tus finanzas. Anotar compras pequeñas durante un mes te ayuda a ver patrones sin culpas. Multiplicar un gasto frecuente por los días que ocurre puede revelar cuánto representa al año.</p></div></details>
+            <details class="lesson-item"><summary><span class="lesson-number">03</span><span class="lesson-title">Recompensas aleatorias: entiende el diseño</span><span class="lesson-time">2 min</span><span class="lesson-chevron">＋</span></summary><div class="lesson-body"><p>Las cajas de botín y algunas recompensas de juegos usan resultados impredecibles para animarte a seguir intentando. Pon un límite de tiempo y de gasto antes de empezar. En esta comunidad, los retos son transparentes: no pagas por participar y nunca apuestas dinero.</p></div></details>
+          </div>
+        </section>
+
+        <section class="lower-grid spending-profile-grid">
+          <article class="card spending-card">
+            <div class="section-heading"><div><div class="card-label">PEQUEÑOS GASTOS, VISIBLES</div><h2>Tu gasto hormiga</h2></div><span class="tiny-icon">⌁</span></div>
+            <p class="card-description">Anota una compra pequeña. Verla con claridad es el primer paso; no se trata de juzgarte.</p>
+            <form id="expense-form" class="expense-form"><label class="sr-only" for="expense-name">Descripción del gasto</label><input id="expense-name" type="text" maxlength="60" placeholder="Ej. Café, suscripción…" required><div class="expense-submit-row"><div class="input-with-prefix"><span>$</span><input id="expense-amount" type="number" min="0.01" step="0.01" placeholder="Cantidad" required></div><button class="button button-secondary" type="submit">Anotar</button></div></form>
+            <div class="expense-total"><span>Total anotado este mes</span><strong id="expense-total">$0.00</strong></div>
+            <div id="expense-list" class="expense-list"></div>
+            <div class="yearly-insight" id="yearly-insight">Un registro a la vez. Tus gastos son privados.</div>
+          </article>
+          <article class="card profile-card" id="perfil">
+            <div class="section-heading"><div><div class="card-label">TU ESPACIO, TUS PREFERENCIAS</div><h2>Perfil y privacidad</h2></div><span class="profile-shield">⌑</span></div>
+            <div class="profile-identity"><span class="avatar avatar-large">M</span><div><strong>María</strong><span id="profile-level">Nivel 1 · Paso a paso</span></div><button class="text-button" id="edit-profile">Editar ↗</button></div>
+            <div class="badge-strip"><span class="badge-strip-label">INSIGNIAS DE HÁBITO</span><div class="badge-list"><div class="habit-badge" id="badge-first"><span>✳</span><small>Primer paso</small></div><div class="habit-badge" id="badge-steady"><span>◷</span><small>Constancia</small></div><div class="habit-badge" id="badge-challenge"><span>◈</span><small>Reto cumplido</small></div></div></div>
+            <div class="settings-row"><div><strong>Compartir progreso</strong><span>Solo porcentaje, nunca cantidades</span></div><label class="switch"><input type="checkbox" id="privacy-toggle" checked aria-label="Compartir solo porcentaje de progreso"><span class="switch-slider"></span></label></div>
+            <div class="settings-row"><div><strong>Moneda</strong><span>Para mostrar tus registros</span></div><select class="currency-select" id="currency-select" aria-label="Moneda"><option value="USD">USD $</option><option value="MXN">MXN $</option><option value="EUR">EUR €</option><option value="COP">COP $</option></select></div>
+            <div class="settings-row"><div><strong>Recordatorios</strong><span>Tú eliges si quieres recibirlos</span></div><label class="switch"><input type="checkbox" id="reminder-toggle" aria-label="Activar recordatorios"><span class="switch-slider"></span></label></div>
+            <div class="settings-row"><div><strong>Resumen de actividad</strong><span>Tiempo de uso consciente</span></div><span class="time-spent" id="time-spent">0 min</span></div>
+            <div class="profile-foot"><span class="green-check">✓</span> Sin cuentas bancarias. Sin apuestas. Sin sorpresas.</div>
+          </article>
+        </section>
+
+        <footer class="footer"><div><img class="footer-logo" src="img/logo.png" alt=""><span class="footer-brand">inchaus<span>TECHink</span></span><span> SAVE. COMPETE. GROW.</span></div><div class="footer-links"><a href="#perfil">Privacidad</a><a href="#aprende">Reglas de la comunidad</a><a href="#inicio">Volver arriba ↑</a></div><p>Hecho para ayudarte a crecer, no para que te quedes más tiempo.</p><p>Prototipo local: tus registros se guardan en este navegador. Rankings de muestra; invitaciones, evidencias y moderación requieren un backend seguro.</p></footer>
+      </div>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Navegación móvil"><a class="mobile-nav-link active" href="#inicio"><span>⌂</span>Inicio</a><a class="mobile-nav-link" href="#ahorro"><span>↗</span>Ahorro</a><a class="mobile-nav-link" href="#competiciones"><span>♧</span>Amigos</a><a class="mobile-nav-link" href="#retos"><span>◈</span>Retos</a><a class="mobile-nav-link" href="#perfil"><span>◉</span>Perfil</a></nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="app-dialog" id="app-dialog"><form method="dialog"><button class="dialog-close" aria-label="Cerrar">×</button></form><div class="dialog-content" id="dialog-content"></div></dialog>
+  <script src="pwa-register.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var STORE_KEY = "inchaustechink-v1";
+      var defaults = { savings: [], expenses: [], goal: 1000, currency: "USD", challengeDays: 0, challengeDate: "", pauseUntil: 0, reminders: false, shareProgress: true };
+      var state;
+      try {
+        state = Object.assign({}, defaults, JSON.parse(localStorage.getItem(STORE_KEY) || "{}"));
+      } catch (error) {
+        state = Object.assign({}, defaults);
+        window.setTimeout(function () { showToast("No pudimos leer los datos guardados; empezamos una sesión nueva."); }, 0);
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(state));
+        } catch (error) {
+          showToast("No pudimos guardar en este dispositivo. Revisa el espacio disponible.");
+        }
+      }
+      function money(value) {
+        return new Intl.NumberFormat("es", { style: "currency", currency: state.currency || "USD", maximumFractionDigits: 2 }).format(value);
+      }
+      function chartMoney(value) {
+        return new Intl.NumberFormat("es", { style: "currency", currency: state.currency || "USD", maximumFractionDigits: 0 }).format(value);
+      }
+      function todayKey() {
+        var date = new Date();
+        return date.getFullYear() + "-" + date.getMonth() + "-" + date.getDate();
+      }
+      function monthItems(items) {
+        var now = new Date();
+        return items.filter(function (item) {
+          var date = new Date(item.date);
+          return date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
+        });
+      }
+      function sum(items) {
+        return items.reduce(function (total, item) { return total + Number(item.amount || 0); }, 0);
+      }
+      function render() {
+        var total = sum(state.savings);
+        var monthSavings = sum(monthItems(state.savings));
+        var monthExpenses = sum(monthItems(state.expenses));
+        var progress = state.goal > 0 ? Math.min(100, Math.round(total / state.goal * 100)) : 0;
+        document.getElementById("total-savings").textContent = money(total);
+        document.getElementById("monthly-saved").textContent = money(monthSavings);
+        document.getElementById("monthly-spent").textContent = money(monthExpenses);
+        document.getElementById("goal-progress-label").innerHTML = progress + '% <span>completado</span>';
+        document.getElementById("goal-progress-bar").style.width = progress + "%";
+        document.getElementById("goal-amount-label").textContent = money(state.goal);
+        document.getElementById("own-rank-progress").style.width = progress + "%";
+        document.getElementById("own-rank-label").textContent = progress + "%";
+        var streak = currentStreak();
+        document.getElementById("streak-count").textContent = streak;
+        document.getElementById("streak-unit").textContent = streak === 1 ? " día" : " días";
+        var activeDays = activeDayCount();
+        document.getElementById("profile-level").textContent = "Nivel " + (activeDays >= 10 ? "3" : activeDays >= 5 ? "2" : "1") + " · Paso a paso";
+        document.getElementById("badge-first").classList.toggle("earned", state.savings.length >= 1);
+        document.getElementById("badge-steady").classList.toggle("earned", currentStreak() >= 3);
+        document.getElementById("badge-challenge").classList.toggle("earned", state.challengeDays >= 7);
+        document.getElementById("expense-total").textContent = money(monthExpenses);
+        document.getElementById("challenge-count-one").textContent = state.challengeDays + " de 7 días";
+        document.getElementById("challenge-progress-one").style.width = Math.min(100, Math.round(state.challengeDays / 7 * 100)) + "%";
+        document.querySelector("[data-challenge='one']").textContent = state.challengeDate === todayKey() ? "¡Día completado! ✓" : "Marcar hoy como logrado ↗";
+        document.getElementById("privacy-toggle").checked = state.shareProgress;
+        document.getElementById("currency-select").value = state.currency || "USD";
+        document.getElementById("reminder-toggle").checked = state.reminders;
+        document.querySelector(".own-row .leader-progress").hidden = !state.shareProgress;
+        document.querySelector(".own-row .leader-name small").textContent = state.shareProgress ? "Solo se comparte el %" : "Progreso privado";
+        updatePause();
+        renderExpenses();
+        renderChart();
+        renderWeek();
+      }
+      function renderExpenses() {
+        var list = document.getElementById("expense-list");
+        var items = monthItems(state.expenses).slice(-3).reverse();
+        list.textContent = "";
+        items.forEach(function (item) {
+          var row = document.createElement("div");
+          row.className = "expense-item";
+          var name = document.createElement("span");
+          name.textContent = item.name;
+          var amount = document.createElement("strong");
+          amount.textContent = money(item.amount);
+          row.appendChild(name);
+          row.appendChild(amount);
+          list.appendChild(row);
+        });
+        var yearly = monthItems(state.expenses).reduce(function (total, item) { return total + Number(item.amount) * 12; }, 0);
+        document.getElementById("yearly-insight").textContent = yearly ? "Si este ritmo se repitiera, serían " + money(yearly) + " al año. Una referencia, no un juicio." : "Un registro a la vez. Tus gastos son privados.";
+      }
+      function renderChart() {
+        var columns = document.querySelectorAll(".bar-column .bar");
+        var days = [];
+        for (var i = 6; i >= 0; i--) {
+          var date = new Date();
+          date.setDate(date.getDate() - i);
+          days.push(date);
+        }
+        var totals = days.map(function (date) {
+          return sum(state.savings.filter(function (item) {
+            var savedDate = new Date(item.date);
+            return savedDate.getDate() === date.getDate() && savedDate.getMonth() === date.getMonth() && savedDate.getFullYear() === date.getFullYear();
+          }));
+        });
+        var max = Math.max(100, Math.max.apply(null, totals));
+        document.getElementById("chart-scale-top").textContent = chartMoney(max);
+        document.getElementById("chart-scale-high").textContent = chartMoney(max * 0.67);
+        document.getElementById("chart-scale-low").textContent = chartMoney(max * 0.33);
+        document.getElementById("chart-scale-zero").textContent = chartMoney(0);
+        columns.forEach(function (bar, index) {
+          var height = totals[index] ? Math.max(7, totals[index] / max * 100) : 0;
+          bar.style.height = height + "%";
+          bar.classList.toggle("bar-today", index === 6 && totals[index] > 0);
+          bar.classList.toggle("bar-muted", index !== 6 || totals[index] === 0);
+          var label = bar.parentElement.querySelector("span");
+          label.textContent = days[index].toLocaleDateString("es", { weekday: "short" }).replace(".", "");
+        });
+      }
+      function renderWeek() {
+        var days = document.querySelectorAll(".week-day");
+        var today = new Date();
+        var mondayOffset = (today.getDay() + 6) % 7;
+        days.forEach(function (day, index) {
+          var date = new Date(today);
+          date.setDate(today.getDate() - mondayOffset + index);
+          var hasEntry = state.savings.some(function (item) {
+            var savedDate = new Date(item.date);
+            return savedDate.toDateString() === date.toDateString();
+          });
+          day.classList.toggle("is-done", hasEntry);
+          day.classList.toggle("is-current", date.toDateString() === today.toDateString());
+        });
+      }
+      function currentStreak() {
+        var dates = {};
+        state.savings.forEach(function (item) { dates[new Date(item.date).toDateString()] = true; });
+        var count = 0;
+        var date = new Date();
+        if (!dates[date.toDateString()]) { date.setDate(date.getDate() - 1); }
+        while (dates[date.toDateString()]) {
+          count += 1;
+          date.setDate(date.getDate() - 1);
+        }
+        return count;
+      }
+      function activeDayCount() {
+        var dates = {};
+        state.savings.forEach(function (item) { dates[new Date(item.date).toDateString()] = true; });
+        return Object.keys(dates).length;
+      }
+      function updatePause() {
+        var result = document.getElementById("pause-result");
+        var button = document.getElementById("pause-button");
+        var remaining = Number(state.pauseUntil) - Date.now();
+        if (remaining > 0) {
+          var hours = Math.floor(remaining / 3600000);
+          var minutes = Math.floor((remaining % 3600000) / 60000);
+          button.textContent = "Pausa activa · " + hours + " h " + minutes + " min";
+          result.textContent = "¿Necesidad o deseo? No tienes que decidir ahora. Vuelve a esta idea cuando termine tu pausa.";
+        } else {
+          button.textContent = "Iniciar pausa de 24 h ↗";
+          result.textContent = state.pauseUntil ? "Tu pausa terminó. Ahora puedes decidir con calma, si todavía quieres." : "";
+        }
+      }
+      function showToast(message) {
+        var toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.classList.add("visible");
+        window.clearTimeout(showToast.timeout);
+        showToast.timeout = window.setTimeout(function () { toast.classList.remove("visible"); }, 3000);
+      }
+      function showDialog(title, body, actionLabel, callback) {
+        var dialog = document.getElementById("app-dialog");
+        var content = document.getElementById("dialog-content");
+        content.textContent = "";
+        var heading = document.createElement("div");
+        heading.className = "card-label";
+        heading.textContent = "INCHAUSTECHINK";
+        var h2 = document.createElement("h2");
+        h2.textContent = title;
+        var p = document.createElement("p");
+        p.textContent = body;
+        content.appendChild(heading);
+        content.appendChild(h2);
+        content.appendChild(p);
+        if (actionLabel && callback) {
+          var button = document.createElement("button");
+          button.className = "button button-primary dialog-action";
+          button.type = "button";
+          button.textContent = actionLabel;
+          button.addEventListener("click", function () { callback(); dialog.close(); });
+          content.appendChild(button);
+        }
+        dialog.showModal();
+      }
+      document.getElementById("today-label").textContent = new Date().toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" });
+      document.getElementById("saving-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var amountField = document.getElementById("saving-amount");
+        var amount = Number(amountField.value);
+        if (!Number.isFinite(amount) || amount <= 0) { amountField.setCustomValidity("Ingresa una cantidad mayor que cero."); amountField.reportValidity(); return; }
+        amountField.setCustomValidity("");
+        state.savings.push({ amount: amount, category: document.getElementById("saving-category").value, date: new Date().toISOString() });
+        saveState();
+        render();
+        amountField.value = "";
+        document.getElementById("saving-feedback").textContent = "Ahorro registrado en este dispositivo. ¡Un paso más!";
+        showToast("Tu ahorro quedó registrado.");
+      });
+      document.getElementById("expense-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var name = document.getElementById("expense-name");
+        var amount = Number(document.getElementById("expense-amount").value);
+        if (!Number.isFinite(amount) || amount <= 0) { document.getElementById("expense-amount").setCustomValidity("Ingresa una cantidad mayor que cero."); document.getElementById("expense-amount").reportValidity(); return; }
+        document.getElementById("expense-amount").setCustomValidity("");
+        state.expenses.push({ name: name.value.trim(), amount: amount, date: new Date().toISOString() });
+        saveState();
+        render();
+        name.value = "";
+        document.getElementById("expense-amount").value = "";
+        showToast("Gasto anotado. Verlo con claridad es suficiente por hoy.");
+      });
+      document.getElementById("edit-goal").addEventListener("click", function () {
+        showDialog("Tu meta, a tu manera", "Define una meta personal en dólares. No tienes que compartirla con nadie.", "Elegir una meta", function () {
+          var value = Number(window.prompt("¿Cuál es tu meta de ahorro? (USD)", state.goal));
+          if (Number.isFinite(value) && value > 0) { state.goal = value; saveState(); render(); showToast("Tu meta se actualizó."); }
+        });
+      });
+      document.getElementById("pause-button").addEventListener("click", function () {
+        if (Number(state.pauseUntil) > Date.now()) {
+          showToast("Tu pausa de 24 horas sigue activa. No se realizará ninguna compra.");
+          return;
+        }
+        state.pauseUntil = Date.now() + 24 * 60 * 60 * 1000;
+        saveState();
+        updatePause();
+        showToast("Tu pausa de 24 horas está en marcha. No se realizará ninguna compra.");
+      });
+      document.querySelectorAll("[data-challenge='one']").forEach(function (button) {
+        button.addEventListener("click", function () {
+          if (state.challengeDate === todayKey()) { showToast("Ya marcaste el reto de hoy. ¡Gracias por darte ese espacio!"); return; }
+          state.challengeDays = Math.min(7, state.challengeDays + 1);
+          state.challengeDate = todayKey();
+          saveState();
+          render();
+          button.textContent = "¡Día completado! ✓";
+          showToast("Reto actualizado. Cada paso cuenta.");
+        });
+      });
+      document.getElementById("privacy-toggle").addEventListener("change", function (event) {
+        state.shareProgress = event.target.checked;
+        saveState();
+        render();
+        showToast(state.shareProgress ? "Solo se comparte tu porcentaje, nunca tus cantidades." : "Tu progreso ahora es privado para ti.");
+      });
+      document.getElementById("currency-select").addEventListener("change", function (event) {
+        state.currency = event.target.value;
+        saveState();
+        render();
+        showToast("Moneda actualizada. Solo cambia el formato; no hay conversión de divisas.");
+      });
+      document.getElementById("reminder-toggle").addEventListener("change", function (event) {
+        state.reminders = event.target.checked;
+        saveState();
+        showToast(state.reminders ? "Preferencia guardada. No enviaremos notificaciones desde esta demo." : "Recordatorios desactivados.");
+      });
+      document.getElementById("notification-button").addEventListener("click", function () {
+        showDialog("Tú eliges tus notificaciones", "En esta versión no enviamos notificaciones. Puedes activar o desactivar tu preferencia desde Perfil, sin urgencias ni avisos manipuladores.", "Entendido", function () {});
+      });
+      document.getElementById("invite-friend").addEventListener("click", function () {
+        showDialog("Invita a alguien de confianza", "Las competiciones son privadas, sin dinero en juego y muestran porcentajes de progreso, nunca cantidades. Los códigos de invitación se habilitarán cuando se conecte un servicio seguro.", "Entendido", function () {});
+      });
+      document.getElementById("new-challenge").addEventListener("click", function () {
+        showDialog("Un reto posible empieza pequeño", "Propón algo claro y amable: por ejemplo, preparar café en casa tres días esta semana. Sin pagos, premios aleatorios ni presión por compartir cantidades.", "¡Lo tengo!", function () {});
+      });
+      document.getElementById("make-challenge").addEventListener("click", function () { document.getElementById("new-challenge").click(); });
+      document.getElementById("group-challenge").addEventListener("click", function () {
+        showDialog("Un plan que hacemos juntos", "Cada persona participa con el hábito que le funcione. El progreso compartido es por porcentaje; nadie necesita revelar ingresos ni cantidades.", "Entendido", function () {});
+      });
+      document.getElementById("edit-profile").addEventListener("click", function () {
+        showDialog("Tu perfil es tuyo", "Esta demo usa un perfil local de ejemplo. Tus preferencias y registros permanecen en el almacenamiento de este navegador.", "Entendido", function () {});
+      });
+      document.querySelectorAll("[data-scroll]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var target = document.getElementById(button.getAttribute("data-scroll"));
+          if (target) { target.scrollIntoView({ behavior: "smooth", block: "start" }); }
+        });
+      });
+      var startTime = Date.now();
+      window.setInterval(function () {
+        document.getElementById("time-spent").textContent = Math.max(1, Math.floor((Date.now() - startTime) / 60000)) + " min";
+        updatePause();
+      }, 30000);
+      var navLinks = document.querySelectorAll(".side-nav .nav-link, .mobile-nav-link");
+      navLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          navLinks.forEach(function (item) { item.classList.remove("active"); });
+          document.querySelectorAll('[href="' + link.getAttribute("href") + '"]').forEach(function (item) { item.classList.add("active"); });
+        });
+      });
+      render();
+    }());
+  </script>
 </body>
 </html>
